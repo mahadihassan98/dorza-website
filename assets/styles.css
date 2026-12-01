@@ -65,17 +65,15 @@ header.scrolled{border-bottom-color:var(--line)}
 .kicker{color:var(--gold);letter-spacing:.3em;font-size:.8rem;font-weight:600;text-transform:uppercase}
 .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.22;font-weight:700;margin:18px 0 8px}
 .hero h1 .gold{color:var(--gold-bright)}
-.hero h1.en{font-family:"Inter",sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.01em;font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero h1.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.12;font-size:clamp(2.7rem,6vw,4.5rem)}
+.slogan{font-size:clamp(1.15rem,2.4vw,1.45rem);color:#C9BFA9;margin:22px 0 14px}
+.hero h1.serif .gold{font-style:italic}
+.door-frame{border-radius:999px 999px 10px 10px;overflow:hidden;border:1px solid #3a352a;max-height:560px;width:min(400px,86vw)}
+.door-frame img{width:100%;height:100%;object-fit:cover;object-position:center 30%;aspect-ratio:4/5.1;display:block}
 .tagline{font-family:"Inter",sans-serif;font-style:italic;color:var(--gold);font-size:1.15rem;margin-bottom:16px}
 .hero p.lead{color:var(--muted);font-size:1.12rem;max-width:34rem}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .hero-art{display:flex;justify-content:center}
-.hero-art .frame{
-  width:min(340px,80vw);aspect-ratio:1;border-radius:28px;
-  background:radial-gradient(120% 120% at 30% 20%,#1E190F,#0D0B08);
-  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(201,162,78,.06)}
-.hero-art img{width:56%}
 
 /* ---------- trust strip ---------- */
 .strip{border-block:1px solid var(--line);background:var(--bg)}
@@ -184,7 +182,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg-
   .grid.c3{grid-template-columns:1fr 1fr}
   .hero-grid{grid-template-columns:1fr}
   .hero-art{order:-1}
-  .hero-art .frame{width:200px}
+  .door-frame{width:min(340px,84vw);margin:0 auto}
+  .door-frame img{aspect-ratio:4/4.4}
   .hero{padding-top:130px}
 }
 @media(max-width:680px){
