@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="192 163 615 673">
+  <path fill="#C9A24E" fill-rule="evenodd"
+        d="M 212 183 L 471 183 A 316 316 0 0 1 471 816 L 212 816 Z
+           M 250 221 L 471 221 A 278 278 0 0 1 471 778 L 250 778 Z"/>
+  <polygon points="393,303 493,376 493,603 393,709" fill="#C9A24E"/>
+  <circle cx="587" cy="516" r="22" fill="#EDE6D6"/>
+</svg>

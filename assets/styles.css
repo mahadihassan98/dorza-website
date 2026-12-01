@@ -1,0 +1,198 @@
+/* DORZA Digital Solutions — design system
+   Premium black + gold. Lightweight: no frameworks, system-friendly fonts via Google Fonts. */
+:root{
+  --bg:#0B0A08;
+  --bg-2:#100E0B;
+  --surface:#16130E;
+  --surface-2:#1C1811;
+  --gold:#C9A24E;
+  --gold-bright:#E7C877;
+  --gold-dim:rgba(201,162,78,.28);
+  --text:#F2EEE3;
+  --muted:#A79E8D;
+  --line:rgba(201,162,78,.18);
+  --radius:18px;
+  --max:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Hind Siliguri","Inter",system-ui,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.en{font-family:"Inter","Hind Siliguri",system-ui,sans-serif}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  background:rgba(11,10,8,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em}
+.brand img{width:34px;height:37px}
+.brand .bname{font-family:"Inter",sans-serif;font-size:1.05rem}
+.brand .bname span{color:var(--gold)}
+.nav nav{display:flex;gap:26px;margin-left:auto}
+.nav nav a{color:var(--muted);font-size:.98rem;transition:color .2s}
+.nav nav a:hover,.nav nav a.active{color:var(--gold-bright)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:#191407;font-weight:700;font-size:.95rem;
+  padding:11px 22px;border-radius:999px;border:0;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 4px 22px rgba(201,162,78,.22);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,162,78,.32)}
+.btn.ghost{background:transparent;color:var(--gold-bright);border:1px solid var(--gold-dim);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold)}
+.nav .btn{margin-left:8px}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--gold);margin:5px 0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:168px 0 96px;overflow:hidden;background:
+  radial-gradient(720px 420px at 82% 18%,rgba(201,162,78,.14),transparent 62%),
+  radial-gradient(560px 380px at 8% 88%,rgba(201,162,78,.07),transparent 60%),var(--bg-2)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{color:var(--gold);letter-spacing:.3em;font-size:.8rem;font-weight:600;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.22;font-weight:700;margin:18px 0 8px}
+.hero h1 .gold{color:var(--gold-bright)}
+.tagline{font-family:"Inter",sans-serif;font-style:italic;color:var(--gold);font-size:1.15rem;margin-bottom:16px}
+.hero p.lead{color:var(--muted);font-size:1.12rem;max-width:34rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-art{display:flex;justify-content:center}
+.hero-art .frame{
+  width:min(340px,80vw);aspect-ratio:1;border-radius:28px;
+  background:radial-gradient(120% 120% at 30% 20%,#1E190F,#0D0B08);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(201,162,78,.06)}
+.hero-art img{width:56%}
+
+/* ---------- trust strip ---------- */
+.strip{border-block:1px solid var(--line);background:var(--bg)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:14px 44px;padding:20px 22px;justify-content:center}
+.strip div{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.98rem}
+.strip b{color:var(--gold-bright);font-weight:600}
+.dotsep{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* ---------- sections ---------- */
+section{padding:92px 0}
+.sec-head{max-width:44rem;margin-bottom:46px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.3;margin:12px 0 10px}
+.sec-head p{color:var(--muted)}
+.alt{background:var(--bg-2);border-block:1px solid var(--line)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:20px}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold-dim);background:var(--surface-2)}
+.card .ic{width:48px;height:48px;border-radius:13px;background:rgba(201,162,78,.12);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:25px;height:25px;stroke:var(--gold-bright);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.16rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+.card .go{margin-top:16px;color:var(--gold-bright);font-weight:600;font-size:.94rem;display:inline-flex;gap:7px;align-items:center}
+.card .go:hover{gap:11px}
+.card .go{transition:gap .2s}
+
+/* ---------- tools ---------- */
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:700;
+  letter-spacing:.08em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.badge.live{background:rgba(74,180,105,.14);color:#7BD99B;border:1px solid rgba(74,180,105,.35)}
+.badge.soon{background:rgba(201,162,78,.12);color:var(--gold-bright);border:1px solid var(--gold-dim)}
+.badge.dev{background:rgba(120,144,200,.13);color:#A9BEEA;border:1px solid rgba(120,144,200,.35)}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.tool-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:.94rem;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--gold-dim);color:var(--text)}
+.chip.on{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407;font-weight:700;border-color:transparent}
+.tool-card.hide{display:none}
+.slot{border-style:dashed;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:190px}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.step{padding:26px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.step .n{font-family:"Inter",sans-serif;font-size:2rem;font-weight:800;color:transparent;
+  -webkit-text-stroke:1.4px var(--gold);margin-bottom:10px}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.94rem}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:linear-gradient(135deg,#1D180E,#12100B);border:1px solid var(--gold-dim);
+  border-radius:26px;padding:48px 40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.35}
+.cta-band p{color:var(--muted);margin-top:8px}
+.cta-band .sp{flex:1;min-width:260px}
+
+/* ---------- contact / form ---------- */
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.office h3{color:var(--gold-bright);margin-bottom:8px}
+.office p{color:var(--muted);font-size:.97rem}
+form{display:grid;gap:14px}
+label{font-size:.92rem;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:13px 15px;font:inherit;font-size:1rem;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-dim);border-color:var(--gold)}
+textarea{resize:vertical;min-height:110px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg-2)}
+.foot{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between}
+.foot nav{display:flex;flex-direction:column;gap:9px}
+.foot nav a{color:var(--muted);font-size:.95rem}
+.foot nav a:hover{color:var(--gold-bright)}
+.foot .fh{color:var(--text);font-weight:700;margin-bottom:6px}
+.copy{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ---------- floating WhatsApp ---------- */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:29px;height:29px;fill:#0B3D20}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- page head (subpages) ---------- */
+.page-head{padding:150px 0 30px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.page-head h1{font-size:clamp(2rem,4.4vw,3rem);margin-top:14px}
+.page-head p{color:var(--muted);max-width:40rem;margin-top:10px}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .grid.c4,.steps{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .hero-art .frame{width:200px}
+  .hero{padding-top:130px}
+}
+@media(max-width:680px){
+  .nav nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;
+    background:var(--bg-2);padding:18px 22px;gap:16px;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .grid.c4,.grid.c3,.grid.c2,.steps,.offices{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .cta-band{padding:34px 24px}
+}
