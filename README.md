@@ -17,7 +17,7 @@ Design: premium black + gold, Bengali-led (Hind Siliguri) with Inter for English
 
 ## Tool links / statuses (keep truthful — update badges as tools ship)
 - JP-BD CargoFlow — LIVE → https://cargo.dorzas.com (after the move; today it still serves on dorzas.com root)
-- Website Cost Calculator — আসছে (soon)
+- Website Cost Calculator — LIVE → https://dorzas.com/calculator/ (prices + exchange rates in assets/calculator-pricing.js)
 - Inventory & Sales Tracker — তৈরি হচ্ছে (in development)
 - Subtitle Studio is intentionally NOT listed (Mahadi's decision 2026-11-30: local Mac tool only)
 

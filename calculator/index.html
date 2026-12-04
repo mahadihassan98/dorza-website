@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ওয়েবসাইট খরচ ক্যালকুলেটর — DORZA Digital Solutions</title>
+<meta name="description" content="একটা ওয়েবসাইট বানাতে কত খরচ, কোথায় কোথায় খরচ হয় — রেডি প্যাকেজ বা নিজের মতো ফিচার বেছে সাথে সাথে হিসাব দেখুন। Website cost calculator by DORZA Digital Solutions.">
+<link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+<meta property="og:title" content="Website Cost Calculator — DORZA">
+<meta property="og:description" content="ওয়েবসাইট বানাতে কত খরচ? প্যাকেজ বা ফিচার বেছে সাথে সাথে আইটেমভিত্তিক হিসাব।">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/logo-full.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+html[lang=en] body{font-family:"Inter","Hind Siliguri",system-ui,sans-serif}
+.calc *{min-width:0}
+.calc button,.calc input{font:inherit;color:inherit}
+.calc button{cursor:pointer}
+.calc :focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.price{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* page head */
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.switches{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;min-height:40px;font-size:.9rem;color:var(--muted)}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407;font-weight:700}
+/* layout */
+.calc{padding:36px 0 80px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:22px}
+.tabs button{border:0;background:none;border-radius:10px;padding:12px;min-height:48px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--surface-2);color:var(--gold-bright);box-shadow:inset 0 0 0 1px var(--gold-dim)}
+.calc h2{font-size:1.2rem;margin:30px 0 12px}
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pkg{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px 18px;transition:border-color .2s,transform .2s}
+.pkg:hover{transform:translateY(-2px);border-color:var(--gold-dim)}
+.pkg[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#221c10,var(--surface) 60%)}
+.pkg h3{font-size:1.15rem}
+.pkg .amt{font-family:"Inter",sans-serif;font-size:1.85rem;font-weight:800;color:var(--gold-bright);margin:6px 0 4px}
+.was{font-size:.82rem;color:var(--muted);text-decoration:line-through;margin-left:6px;font-weight:400}
+.save{display:inline-block;font-size:.8rem;color:#7BD99B;background:rgba(74,180,105,.12);border-radius:6px;padding:2px 8px}
+.pop{position:absolute;top:-11px;right:14px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.pkg ul{margin:14px 0 0;padding:0;list-style:none;font-size:.9rem;color:#d9d2c2}
+.pkg li{padding:4px 0 4px 22px;position:relative}
+.pkg li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+/* options */
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:border-color .2s}
+.opt.on{border-color:var(--gold-dim)}
+.opt label{flex:1;display:flex;flex-direction:row;gap:12px;align-items:flex-start;cursor:pointer;color:var(--text);font-size:1rem}
+.opt input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;padding:0;border:1.5px solid #6b6252;border-radius:6px;flex:none;margin-top:3px;display:grid;place-items:center;background:none}
+.opt input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+.opt input[type=checkbox]:checked::after{content:"✓";color:#191407;font-size:14px;font-weight:800}
+.opt input:disabled{opacity:.75}
+.oname{font-weight:500}
+.oprice{color:var(--gold-bright);font-weight:600;margin-left:4px}
+.info{border:1px solid var(--line);background:none;width:30px;height:30px;border-radius:50%;font-size:.8rem;color:var(--muted);flex:none;font-family:Georgia,serif;font-style:italic}
+.tip{display:none;font-size:.9rem;color:var(--muted);margin-top:4px}
+.opt.show .tip{display:block}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.box .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.box .tip{display:block}
+.calc input[type=range]{width:100%;accent-color:var(--gold);height:36px;margin-top:6px;padding:0;border:0;background:none}
+.pcount{font-family:"Inter",sans-serif;font-size:1.4rem;font-weight:800;color:var(--gold-bright)}
+.maint{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.maint button{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:10px 8px;min-height:58px;font-size:.9rem;text-align:center}
+.maint button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-bright)}
+.maint span{display:block;font-size:.78rem;color:var(--muted)}
+/* quote panel */
+.quote{position:sticky;top:92px;background:var(--surface);border:1px solid var(--gold-dim);border-radius:var(--radius);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.qhead{font-size:.82rem;color:var(--muted)}
+.qmode{font-weight:600;margin-bottom:12px}
+.lines{list-style:none;padding:0;margin:0;font-size:.9rem;border-top:1px solid var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.lines li span:first-child{color:#d9d2c2}
+.total{margin-top:16px}
+.big{font-family:"Inter",sans-serif;font-size:clamp(2rem,4.6vw,2.6rem);font-weight:800;color:var(--gold-bright);line-height:1.15}
+.eq{font-size:.88rem;color:var(--muted)}
+.yr{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-2);font-size:.9rem}
+.yr .r{display:flex;justify-content:space-between;gap:10px}
+.yr b{color:var(--gold-bright)}
+.acts{display:grid;gap:8px;margin-top:16px}
+.acts .btn{justify-content:center;min-height:48px;color:#191407}
+.acts .btn.wa{background:#25D366;color:#0B3D20;box-shadow:none}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;padding:10px;min-height:44px}
+.disc{font-size:.8rem;color:var(--muted);margin-top:10px}
+.bar{display:none}
+@media(max-width:960px){
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .calc{padding-bottom:120px}
+  .quote{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;border-radius:18px 18px 0 0;max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .3s;padding-bottom:96px}
+  .quote.open{transform:none}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:71;background:#15120c;border-top:1px solid var(--gold);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px}
+  .bar .big{font-size:1.6rem}
+  .bar button{min-height:44px;border-radius:10px;border:1px solid var(--gold);background:none;color:var(--gold-bright);padding:0 16px;font-weight:600}
+}
+@media(max-width:700px){.pkgs{grid-template-columns:minmax(0,1fr)}}
+/* print / PDF */
+#printArea{display:none}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#111;font-size:12pt}
+  #printArea .ph{display:flex;justify-content:space-between;border-bottom:3px solid #C9A24E;padding-bottom:12px;margin-bottom:16px}
+  #printArea .lg{display:flex;gap:12px;align-items:center}
+  #printArea .lg span{background:#0B0A08;border-radius:8px;padding:6px;display:flex;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea table{width:100%;border-collapse:collapse}
+  #printArea td{padding:7px 0;border-bottom:1px solid #ddd}
+  #printArea td:last-child{text-align:right;white-space:nowrap}
+  #printArea .pt{font-size:18pt;font-weight:800;text-align:right;margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){.calc *,.calc *::before,.quote{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/index.html"><img src="/assets/logo-mark.svg" alt="DORZA লোগো"><span class="bname">DORZAS<span>.COM</span></span></a>
+    <nav>
+      <a href="/index.html">হোম</a>
+      <a href="/index.html#services">সার্ভিস</a>
+      <a href="/tools.html">টুলস</a>
+      <a href="/calculator/" class="active">খরচ ক্যালকুলেটর</a>
+      <a href="/about.html">আমাদের সম্পর্কে</a>
+      <a href="/contact.html">যোগাযোগ</a>
+    </nav>
+    <a class="btn" href="/contact.html">কথা বলুন</a>
+    <button class="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap ch">
+    <div>
+      <div class="kicker en" data-t="kicker">Website Cost Calculator</div>
+      <h1 data-t="h1">ওয়েবসাইট বানাতে আসলে কত খরচ?</h1>
+      <p data-t="sub">রেডি প্যাকেজ বেছে নিন অথবা নিজের মতো সাজান।</p>
+    </div>
+    <div class="switches">
+      <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="bn">বাংলা</button></div>
+      <div class="seg" role="group" aria-label="Currency"><button data-cur="USD">USD $</button><button data-cur="BDT">BDT ৳</button><button data-cur="JPY">JPY ¥</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="calc">
+<div class="wrap cgrid">
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-mode="pkg" data-t="tabPkg">রেডি প্যাকেজ</button>
+    <button role="tab" data-mode="custom" data-t="tabCustom">কাস্টম বিল্ডার</button>
+  </div>
+
+  <section id="pkgView" style="padding:0"><div class="pkgs" id="pkgs"></div></section>
+
+  <section id="customView" style="padding:0" hidden>
+    <div class="opt on"><label><input type="checkbox" checked disabled><span><span class="oname" data-t="base"></span><span class="price oprice" id="basePrice"></span><div class="tip" data-t="baseTip"></div></span></label><button class="info" aria-label="Info">i</button></div>
+    <div class="box">
+      <div class="row"><span data-t="pages"></span><span><span class="pcount" id="pcount">3</span> × <span class="price" id="perPage"></span></span></div>
+      <input type="range" id="pages" min="1" max="20" value="3" aria-label="Pages">
+      <div class="tip" data-t="pagesTip"></div>
+    </div>
+    <div id="feats"></div>
+  </section>
+
+  <h2 data-t="extras"></h2>
+  <div id="extras"></div>
+  <div class="box">
+    <div class="row"><span data-t="maint"></span><span class="tip" style="margin:0" data-t="perMonth"></span></div>
+    <div class="maint" id="maint"></div>
+  </div>
+</main>
+
+<aside class="quote" id="quote" aria-live="polite">
+  <div class="qhead" data-t="yourQuote"></div>
+  <div class="qmode" id="qmode"></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="total"><div class="qhead" data-t="oneTime"></div><div class="big price" id="total"></div><div class="eq" id="eq"></div></div>
+  <div class="yr" id="yr"></div>
+  <div class="acts">
+    <button class="btn" id="pdfBtn" data-t="pdf"></button>
+    <a class="btn wa" id="waBtn" target="_blank" rel="noopener" data-t="wa"></a>
+    <button class="reset" id="reset" data-t="reset"></button>
+  </div>
+  <p class="disc" data-t="disc"></p>
+</aside>
+</div>
+</div>
+
+<div class="bar" id="bar"><div><div class="qhead" data-t="oneTime"></div><div class="big price" id="barTotal"></div></div><button id="barBtn" data-t="details"></button></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:300px">
+        <a class="brand" href="/index.html"><img src="/assets/logo-mark.svg" alt="DORZA লোগো"><span class="bname">DORZAS<span>.COM</span></span></a>
+        <p style="color:var(--muted);font-size:.94rem;margin-top:14px">DORZA Digital Solutions — আপনার ব্যবসার ডিজিটাল দরজা। <span class="en" style="color:var(--gold)">We work, you grow.</span></p>
+      </div>
+      <nav>
+        <span class="fh">পেজ</span>
+        <a href="/index.html">হোম</a><a href="/tools.html">টুলস</a><a href="/calculator/">খরচ ক্যালকুলেটর</a>
+        <a href="/about.html">আমাদের সম্পর্কে</a><a href="/contact.html">যোগাযোগ</a>
+      </nav>
+      <nav>
+        <span class="fh">যোগাযোগ</span>
+        <a href="mailto:mahadi.hassan98@gmail.com">mahadi.hassan98@gmail.com</a>
+        <a href="https://wa.me/818090946384" target="_blank" rel="noopener">WhatsApp: +81 80-9094-6384</a>
+        <a href="https://www.facebook.com/profile.php?id=61596749496274" target="_blank" rel="noopener">Facebook Page</a>
+      </nav>
+    </div>
+    <div class="copy"><span>© 2026 DORZA Digital Solutions</span><span>Japan • Bangladesh</span></div>
+  </div>
+</footer>
+
+<div id="printArea"></div>
+
+<script src="/assets/script.js"></script>
+<script src="/assets/calculator-pricing.js"></script>
+<script>
+(function () {
+  var P = window.DORZA_PRICING;
+  var FEAT = [
+    {id:'ui',en:'Custom UI/UX branding',bn:'কাস্টম UI/UX ব্র্যান্ডিং',ten:'A unique design in your brand colours and logo, not a template.',tbn:'টেমপ্লেট নয়, আপনার ব্র্যান্ডের রঙ ও লোগো অনুযায়ী আলাদা ডিজাইন।'},
+    {id:'cms',en:'Admin dashboard / CMS',bn:'অ্যাডমিন ড্যাশবোর্ড / CMS',ten:'Change text, photos and products yourself, without a developer.',tbn:'ডেভেলপার ছাড়াই নিজে লেখা, ছবি ও প্রোডাক্ট বদলাতে পারবেন।'},
+    {id:'ecom',en:'E-commerce / online shop',bn:'ই-কমার্স / অনলাইন শপ',ten:'Product catalogue, cart, checkout and order management.',tbn:'প্রোডাক্ট ক্যাটালগ, কার্ট, চেকআউট ও অর্ডার ম্যানেজমেন্ট।'},
+    {id:'pay',en:'Online payment gateway',bn:'অনলাইন পেমেন্ট গেটওয়ে',ten:'bKash, SSLCommerz, Stripe and others. The gateway’s own transaction fees are paid separately.',tbn:'bKash, SSLCommerz, Stripe ইত্যাদি। গেটওয়ের নিজস্ব লেনদেন ফি আলাদা দিতে হয়।'},
+    {id:'lang',en:'Multi-language (e.g. EN + BN)',bn:'একাধিক ভাষা (যেমন EN + BN)',ten:'Visitors switch language; every page exists in both.',tbn:'ভিজিটর ভাষা বদলাতে পারবে; প্রতিটা পেজ দুই ভাষায় থাকবে।'},
+    {id:'book',en:'Booking / appointment system',bn:'বুকিং / অ্যাপয়েন্টমেন্ট সিস্টেম',ten:'Customers pick a date and time online; you get notified.',tbn:'কাস্টমার অনলাইনে তারিখ-সময় বেছে নেবে, আপনি নোটিফিকেশন পাবেন।'},
+    {id:'chat',en:'WhatsApp / live chat & contact form',bn:'WhatsApp / লাইভ চ্যাট ও কন্টাক্ট ফর্ম',ten:'Visitors reach you in one tap.',tbn:'ভিজিটর এক ক্লিকে আপনার সাথে যোগাযোগ করতে পারবে।'},
+    {id:'seo',en:'Basic SEO & Google Maps',bn:'বেসিক SEO ও Google Maps',ten:'Titles, descriptions, sitemap and your business on Google Maps.',tbn:'টাইটেল, ডেসক্রিপশন, সাইটম্যাপ এবং Google Maps-এ আপনার ব্যবসা।'}
+  ];
+  var T = {
+    en:{kicker:'Website Cost Calculator',h1:'What does a website really cost?',sub:'Pick a ready package or build your own. Every cost is listed line by line, and yearly costs are shown separately.',tabPkg:'Ready Packages',tabCustom:'Custom Builder',base:'Base website setup',baseTip:'Responsive layout, setup and going live on the server. Always included.',pages:'Number of pages',pagesTip:'One page = one screen, e.g. Home, About, Services, Contact.',extras:'Delivery & running costs',maint:'Maintenance plan',perMonth:'price per month',yourQuote:'Your estimate',oneTime:'Estimated one-time total',pdf:'Download PDF quote',wa:'Send estimate on WhatsApp',reset:'Reset / clear',disc:'Final quote may vary slightly based on custom requirements.',details:'Details',close:'Close',
+      silver:'Silver',gold:'Gold',platinum:'Platinum',popular:'Most popular',save:'Save',vs:'vs Custom',upto:'Up to {n} pages',resp:'Mobile-responsive design',speed:'Basic speed setup',support:'Priority support',pkgMode:'Ready package',customMode:'Custom build',pagesLine:'Pages',express:'Express delivery',expressTip:'Your project moves to the front of the queue (+{p}% of project cost).',host:'Domain, hosting & SSL',hostTip:'Domain = your web address (.com). Hosting = rent for the server your site lives on. One-time setup now; both renew every year. Skip this if you already have them.',hostSetup:'Domain, hosting & SSL setup',yearly:'Every year after launch (approx.)',domainYr:'Domain renewal',hostingYr:'Hosting',maintYr:'Maintenance',none:'None',basic:'Basic',pro:'Pro',noneD:'—',basicD:'backups, updates',proD:'+ monthly edits',perYr:'/ year',noYr:'No yearly costs from DORZA selected.',more:'20+ pages: extra pages quoted separately',from:'from ',quote:'Quotation',date:'Date',cur:'Currency',approx:'Converted prices are approximate.',waHi:'Hi DORZA! I used your website cost calculator:',title:'Website Cost Calculator — DORZA Digital Solutions'},
+    bn:{kicker:'Website Cost Calculator',h1:'ওয়েবসাইট বানাতে আসলে কত খরচ?',sub:'রেডি প্যাকেজ বেছে নিন অথবা নিজের মতো সাজান। প্রতিটা খরচ আলাদা লাইনে দেখানো আছে, আর বছর বছর যা লাগবে তা আলাদা করে দেখানো।',tabPkg:'রেডি প্যাকেজ',tabCustom:'কাস্টম বিল্ডার',base:'বেস ওয়েবসাইট সেটআপ',baseTip:'রেসপন্সিভ লেআউট, সেটআপ এবং সার্ভারে লাইভ করা। সবসময় থাকবে।',pages:'পেজের সংখ্যা',pagesTip:'এক পেজ = এক স্ক্রিন, যেমন হোম, আমাদের সম্পর্কে, সার্ভিস, যোগাযোগ।',extras:'ডেলিভারি ও চলমান খরচ',maint:'মেইনটেন্যান্স প্ল্যান',perMonth:'মাসিক দাম',yourQuote:'আপনার আনুমানিক খরচ',oneTime:'এককালীন আনুমানিক মোট',pdf:'PDF কোটেশন ডাউনলোড',wa:'WhatsApp-এ পাঠান',reset:'রিসেট / মুছুন',disc:'আপনার প্রয়োজন অনুযায়ী চূড়ান্ত কোটেশন কিছুটা বদলাতে পারে।',details:'বিস্তারিত',close:'বন্ধ',
+      silver:'সিলভার',gold:'গোল্ড',platinum:'প্লাটিনাম',popular:'সবচেয়ে জনপ্রিয়',save:'সাশ্রয়',vs:'কাস্টমের তুলনায়',upto:'সর্বোচ্চ {n}টি পেজ',resp:'মোবাইল-রেসপন্সিভ ডিজাইন',speed:'বেসিক স্পিড সেটআপ',support:'অগ্রাধিকার সাপোর্ট',pkgMode:'রেডি প্যাকেজ',customMode:'কাস্টম বিল্ড',pagesLine:'পেজ',express:'জরুরি ডেলিভারি',expressTip:'আপনার প্রজেক্ট লাইনের সামনে চলে আসবে (প্রজেক্ট খরচের +{p}%)।',host:'ডোমেইন, হোস্টিং ও SSL',hostTip:'ডোমেইন = আপনার ওয়েব ঠিকানা (.com)। হোস্টিং = যে সার্ভারে সাইট থাকে তার ভাড়া। এখন একবার সেটআপ; দুটোই প্রতি বছর রিনিউ করতে হয়। আগে থেকে থাকলে টিক তুলে দিন।',hostSetup:'ডোমেইন, হোস্টিং ও SSL সেটআপ',yearly:'লঞ্চের পর প্রতি বছর (আনুমানিক)',domainYr:'ডোমেইন রিনিউয়াল',hostingYr:'হোস্টিং',maintYr:'মেইনটেন্যান্স',none:'নেই',basic:'বেসিক',pro:'প্রো',noneD:'—',basicD:'ব্যাকআপ, আপডেট',proD:'+ মাসিক এডিট',perYr:'/ বছর',noYr:'DORZA থেকে কোনো বাৎসরিক খরচ নেওয়া হয়নি।',more:'২০+ পেজ: বাড়তি পেজের দাম আলাদা জানাব',from:'শুরু ',quote:'কোটেশন',date:'তারিখ',cur:'মুদ্রা',approx:'রূপান্তরিত দাম আনুমানিক।',waHi:'আসসালামু আলাইকুম DORZA! আমি আপনাদের ওয়েবসাইট খরচ ক্যালকুলেটর ব্যবহার করেছি:',title:'ওয়েবসাইট খরচ ক্যালকুলেটর — DORZA Digital Solutions'}
+  };
+  var PK = ['silver','gold','platinum'];
+  function fresh(){return {mode:'pkg',pkg:'gold',pages:3,feats:{},express:false,host:true,maint:'none'};}
+  var S = fresh(); S.lang = P.defaultLang || 'bn'; S.cur = P.defaultCurrency || 'USD';
+  try { var sv = JSON.parse(localStorage.getItem('dorzaCalcPrefs') || '{}'); if (T[sv.lang]) S.lang = sv.lang; if (P.rates[sv.cur]) S.cur = sv.cur; } catch (e) {}
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function t(k){ var v = T[S.lang][k]; return v == null ? k : v; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function conv(usd,c){ var r = P.round[c] || 1; return Math.round(usd * P.rates[c] / r) * r; }
+  var SYM = {USD:'$', BDT:'৳', JPY:'¥'};
+  function num(n){ return new Intl.NumberFormat(S.lang === 'bn' ? 'bn-BD' : 'en-US').format(n); }
+  function fmt(usd,c){ c = c || S.cur; return SYM[c] + new Intl.NumberFormat(S.lang === 'bn' ? 'bn-BD' : 'en-US', {maximumFractionDigits:0}).format(conv(usd,c)); }
+  function feat(id){ for (var i=0;i<FEAT.length;i++) if (FEAT[i].id === id) return FEAT[i]; }
+  function customOf(p){ return P.base + p.pages * P.perPage + p.features.reduce(function(a,id){ return a + P.features[id]; }, 0); }
+  function pctTxt(){ return num(Math.round(P.expressPct * 100)); }
+
+  function calc(){
+    var L = [], proj = 0;
+    if (S.mode === 'pkg') { var p = P.packages[S.pkg]; L.push([t(S.pkg) + ' — ' + t('upto').replace('{n}', num(p.pages)), p.usd]); proj = p.usd; }
+    else {
+      L.push([t('base'), P.base]); L.push([t('pagesLine') + ' × ' + (S.pages >= P.maxPages ? num(P.maxPages) + '+' : num(S.pages)), S.pages * P.perPage]);
+      FEAT.forEach(function(f){ if (S.feats[f.id]) L.push([f[S.lang], P.features[f.id]]); });
+      proj = L.reduce(function(a,l){ return a + l[1]; }, 0);
+    }
+    if (S.express) L.push([t('express') + ' (+' + pctTxt() + '%)', Math.round(proj * P.expressPct)]);
+    if (S.host) L.push([t('hostSetup'), P.hosting.setup]);
+    var Y = [];
+    if (S.host) { Y.push([t('domainYr'), P.hosting.domainYr]); Y.push([t('hostingYr'), P.hosting.hostingYr]); }
+    if (S.maint !== 'none') Y.push([t('maintYr') + ' (' + t(S.maint) + ')', P.maintenance[S.maint] * 12]);
+    return { L:L, total:L.reduce(function(a,l){ return a + l[1]; }, 0), Y:Y, yr:Y.reduce(function(a,l){ return a + l[1]; }, 0), more:S.mode === 'custom' && S.pages >= P.maxPages };
+  }
+
+  var R, shown = 0, anim;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(to){
+    cancelAnimationFrame(anim);
+    var from = shown, st = performance.now(), d = reduce ? 0 : 450, els = [$('#total'), $('#barTotal')];
+    function step(n){ var k = d ? Math.min(1, (n - st) / d) : 1, v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      els.forEach(function(e){ e.textContent = (R.more ? t('from') : '') + fmt(v); });
+      if (k < 1) anim = requestAnimationFrame(step); else shown = to; }
+    anim = requestAnimationFrame(step);
+  }
+  function optHTML(attr, on, name, price, tip){
+    return '<div class="opt' + (on ? ' on' : '') + '"><label><input type="checkbox" ' + attr + (on ? ' checked' : '') + '><span><span class="oname">' + esc(name) + '</span> <span class="price oprice">' + esc(price) + '</span><div class="tip">' + esc(tip) + '</div></span></label><button class="info" aria-label="Info">i</button></div>';
+  }
+
+  function render(){
+    document.documentElement.lang = S.lang;
+    document.title = t('title');
+    $$('[data-t]').forEach(function(e){ e.textContent = t(e.getAttribute('data-t')); });
+    $$('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === S.lang); });
+    $$('[data-cur]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-cur') === S.cur); });
+    $$('[data-mode]').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-mode') === S.mode); });
+    $('#pkgView').hidden = S.mode !== 'pkg'; $('#customView').hidden = S.mode !== 'custom';
+    $('#basePrice').textContent = fmt(P.base); $('#perPage').textContent = fmt(P.perPage);
+    $('#pages').max = P.maxPages; $('#pages').value = S.pages;
+    $('#pcount').textContent = S.pages >= P.maxPages ? num(P.maxPages) + '+' : num(S.pages);
+
+    $('#pkgs').innerHTML = PK.map(function(id){
+      var p = P.packages[id], c = customOf(p), sv = c - p.usd, pct = Math.round(sv / c * 100);
+      var items = [t('upto').replace('{n}', num(p.pages))];
+      if (p.features.indexOf('ui') < 0) items.push(t('resp'));
+      p.features.forEach(function(f){ items.push(feat(f)[S.lang]); });
+      (p.extras || []).forEach(function(x){ items.push(t(x)); });
+      return '<button class="pkg" data-pkg="' + id + '" aria-pressed="' + (S.pkg === id) + '">' + (p.popular ? '<span class="pop">' + esc(t('popular')) + '</span>' : '') +
+        '<h3>' + esc(t(id)) + '</h3><div class="amt price">' + esc(fmt(p.usd)) + '<span class="was">' + esc(fmt(c)) + '</span></div>' +
+        (sv > 0 ? '<span class="save">' + esc(t('save')) + ' ' + esc(fmt(sv)) + ' · ' + num(pct) + '% ' + esc(t('vs')) + '</span>' : '') +
+        '<ul>' + items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></button>';
+    }).join('');
+
+    $('#feats').innerHTML = FEAT.map(function(f){ return optHTML('data-f="' + f.id + '"', !!S.feats[f.id], f[S.lang], '+' + fmt(P.features[f.id]), S.lang === 'bn' ? f.tbn : f.ten); }).join('');
+    $('#extras').innerHTML = optHTML('data-x="express"', S.express, t('express'), '+' + pctTxt() + '%', t('expressTip').replace('{p}', pctTxt())) +
+      optHTML('data-x="host"', S.host, t('host'), fmt(P.hosting.setup), t('hostTip'));
+    $('#maint').innerHTML = ['none','basic','pro'].map(function(m){ var mo = P.maintenance[m] || 0;
+      return '<button data-m="' + m + '" aria-pressed="' + (S.maint === m) + '">' + esc(t(m)) + (mo ? ' · ' + esc(fmt(mo)) : '') + '<span>' + esc(t(m + 'D')) + '</span></button>'; }).join('');
+
+    R = calc();
+    $('#qmode').textContent = S.mode === 'pkg' ? t('pkgMode') + ': ' + t(S.pkg) : t('customMode');
+    $('#lines').innerHTML = R.L.map(function(l){ return '<li><span>' + esc(l[0]) + '</span><span class="price">' + esc(fmt(l[1])) + '</span></li>'; }).join('') +
+      (R.more ? '<li><span>' + esc(t('more')) + '</span><span></span></li>' : '');
+    count(R.total);
+    $('#eq').textContent = '≈ ' + ['USD','BDT','JPY'].filter(function(c){ return c !== S.cur; }).map(function(c){ return fmt(R.total, c); }).join(' · ');
+    $('#yr').innerHTML = '<div class="qhead">' + esc(t('yearly')) + '</div>' + (R.Y.length ?
+      R.Y.map(function(l){ return '<div class="r"><span>' + esc(l[0]) + '</span><span class="price">' + esc(fmt(l[1])) + '</span></div>'; }).join('') +
+      '<div class="r" style="margin-top:6px"><span></span><b class="price">' + esc(fmt(R.yr)) + ' ' + esc(t('perYr')) + '</b></div>' : '<div>' + esc(t('noYr')) + '</div>');
+    $('#waBtn').href = 'https://wa.me/' + P.whatsapp + '?text=' + encodeURIComponent(waText());
+    try { localStorage.setItem('dorzaCalcPrefs', JSON.stringify({lang:S.lang, cur:S.cur})); } catch (e) {}
+  }
+
+  function waText(){
+    var out = [t('waHi'), '', $('#qmode').textContent];
+    R.L.forEach(function(l){ out.push('• ' + l[0] + ': ' + fmt(l[1])); });
+    out.push('', t('oneTime') + ': ' + (R.more ? t('from') : '') + fmt(R.total) + ' (' + S.cur + ')');
+    if (R.Y.length) out.push(t('yearly') + ': ' + fmt(R.yr) + ' ' + t('perYr'));
+    return out.join('\n');
+  }
+  function today(){ return new Date().toLocaleDateString(S.lang === 'bn' ? 'bn-BD' : 'en-GB', {day:'numeric',month:'long',year:'numeric'}); }
+  function printQuote(){
+    $('#printArea').innerHTML =
+      '<div class="ph"><div class="lg"><span><img src="/assets/logo-mark.svg" width="38" height="41" alt=""></span><div><b style="font-size:18pt;letter-spacing:.08em">DORZA</b><div>Digital Solutions · dorzas.com</div><div>WhatsApp +81 80-9094-6384</div></div></div>' +
+      '<div style="text-align:right"><b style="font-size:14pt">' + esc(t('quote')) + '</b><div>' + esc(t('date')) + ': ' + esc(today()) + '</div><div>' + esc(t('cur')) + ': ' + S.cur + '</div></div></div>' +
+      '<p style="font-weight:600;margin-bottom:8px">' + esc($('#qmode').textContent) + '</p>' +
+      '<table>' + R.L.map(function(l){ return '<tr><td>' + esc(l[0]) + '</td><td>' + esc(fmt(l[1])) + '</td></tr>'; }).join('') + '</table>' +
+      '<div class="pt">' + esc(t('oneTime')) + ': ' + esc((R.more ? t('from') : '') + fmt(R.total)) + '</div>' +
+      (R.Y.length ? '<p style="text-align:right;margin-top:4px">' + esc(t('yearly')) + ': ' + esc(fmt(R.yr)) + ' ' + esc(t('perYr')) + '</p>' : '') +
+      '<p style="font-size:9pt;color:#555;margin-top:18px">' + esc(t('disc')) + (S.cur !== 'USD' ? ' ' + esc(t('approx')) : '') + '</p>';
+    var old = document.title; document.title = 'DORZA-Quote-' + new Date().toISOString().slice(0,10);
+    setTimeout(function(){ window.print(); document.title = old; }, 50);
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.calc button, .page-head button, .bar button'); if (!b) return;
+    var d = b.dataset;
+    if (d.lang) { S.lang = d.lang; render(); }
+    else if (d.cur) { S.cur = d.cur; shown = R.total; render(); }
+    else if (d.mode) { S.mode = d.mode; render(); }
+    else if (d.pkg) { S.pkg = d.pkg; render(); }
+    else if (d.m) { S.maint = d.m; render(); }
+    else if (b.classList.contains('info')) b.closest('.opt').classList.toggle('show');
+    else if (b.id === 'reset') { var l = S.lang, c = S.cur; S = fresh(); S.lang = l; S.cur = c; render(); }
+    else if (b.id === 'pdfBtn') printQuote();
+    else if (b.id === 'barBtn') { var open = $('#quote').classList.toggle('open'); b.textContent = open ? t('close') : t('details'); }
+  });
+  document.addEventListener('change', function(e){
+    var i = e.target;
+    if (i.dataset.f) { if (i.checked) S.feats[i.dataset.f] = 1; else delete S.feats[i.dataset.f]; render(); }
+    else if (i.dataset.x) { S[i.dataset.x] = i.checked; render(); }
+  });
+  $('#pages').addEventListener('input', function(e){ S.pages = +e.target.value; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
