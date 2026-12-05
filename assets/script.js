@@ -43,9 +43,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = function (id) { return (document.getElementById(id) || {}).value || ''; };
-      var text = 'আসসালামু আলাইকুম, আমি ' + v('f-name') + '।\n' +
-        'বিষয়: ' + v('f-topic') + '\n' + v('f-msg') +
-        (v('f-phone') ? '\nআমার নম্বর: ' + v('f-phone') : '');
+      var bn = document.documentElement.lang === 'bn';
+      var text = (bn ? 'আসসালামু আলাইকুম, আমি ' + v('f-name') + '।\n' : 'Hello, I am ' + v('f-name') + '.\n') +
+        (bn ? 'বিষয়: ' : 'Topic: ') + v('f-topic') + '\n' + v('f-msg') +
+        (v('f-phone') ? (bn ? '\nআমার নম্বর: ' : '\nMy number: ') + v('f-phone') : '');
       open('https://wa.me/818090946384?text=' + encodeURIComponent(text), '_blank');
     });
   }

@@ -204,3 +204,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg-
   .nav nav a{font-size:.9rem}
 }
 @media(min-width:681px) and (max-width:860px){.nav .btn{display:none}}
+
+/* language switch (EN / বাংলা) */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);flex:none}
+.lang-switch button{border:0;background:none;color:var(--muted);font:600 .82rem/1 "Inter","Hind Siliguri",sans-serif;padding:8px 11px;min-height:34px;border-radius:999px;cursor:pointer}
+.lang-switch button[data-setlang=bn]{font-family:"Hind Siliguri",sans-serif}
+.lang-switch button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407}
+.lang-switch button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+@media(max-width:680px){.lang-switch{margin-left:auto}.burger{margin-left:0}}
+html[lang=en] body{font-family:"Inter","Hind Siliguri",system-ui,sans-serif}
+.nav nav a{white-space:nowrap}
+@media(min-width:681px) and (max-width:900px){.nav .brand .bname{display:none}.nav nav{gap:14px}}
