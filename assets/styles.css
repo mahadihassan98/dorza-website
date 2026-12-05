@@ -215,3 +215,39 @@ footer{border-top:1px solid var(--line);padding:56px 0 34px;background:var(--bg-
 html[lang=en] body{font-family:"Inter","Hind Siliguri",system-ui,sans-serif}
 .nav nav a{white-space:nowrap}
 @media(min-width:681px) and (max-width:900px){.nav .brand .bname{display:none}.nav nav{gap:14px}}
+
+/* tool prices */
+.from{margin-top:14px;font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.from b{font-family:"Inter",sans-serif;font-size:1.25rem;color:var(--gold-bright)}
+.from a{color:var(--gold);font-size:.86rem;margin-left:6px;text-decoration:underline;text-underline-offset:3px}
+.from:empty{display:none}
+.card .from + .go{margin-top:8px}
+#pricing{margin-top:72px;scroll-margin-top:90px}
+.price-tool{scroll-margin-top:90px}
+.founding{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:16px 20px;border-radius:var(--radius);
+  border:1px solid var(--gold);background:linear-gradient(135deg,rgba(232,201,120,.12),rgba(201,162,78,.04));margin-bottom:26px}
+.founding b{color:var(--gold-bright)}
+.founding span{color:var(--text)}
+.bill-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--surface);margin-bottom:34px}
+.bill-switch button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.bill-switch button small{font-size:.75rem;color:#7BD99B;margin-left:4px}
+.bill-switch button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407}
+.bill-switch button[aria-pressed=true] small{color:#1d4d2c}
+.price-tool{margin-bottom:44px}
+.price-tool h3{font-size:1.3rem;margin-bottom:16px}
+.price-tool h3 span{font-size:.92rem;color:var(--muted);font-weight:400;margin-left:8px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
+.plan.pop{border-color:var(--gold);background:linear-gradient(180deg,#221c10,var(--surface) 60%)}
+.pop-tag{position:absolute;top:-12px;right:16px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#191407;font-size:.75rem;font-weight:700;padding:3px 11px;border-radius:999px}
+.pname{font-weight:700;font-size:1.05rem}
+.pprice{margin-top:8px;display:flex;align-items:baseline;gap:4px}
+.pprice b{font-family:"Inter",sans-serif;font-size:2.2rem;font-weight:800;color:var(--gold-bright);line-height:1.1}
+.pprice span{color:var(--muted)}
+.pnote{font-size:.8rem;color:#7BD99B;min-height:1.3em}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px;flex:1}
+.plan li{position:relative;padding:5px 0 5px 22px;color:#d9d2c2;font-size:.94rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+.plan .btn{justify-content:center;text-align:center}
+.price-notes{color:var(--muted);font-size:.9rem;margin-top:-10px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
