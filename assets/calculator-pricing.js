@@ -1,3 +1,4 @@
+/* Auto-deploy check: 2026-12-05 */
 /* DORZA Website Cost Calculator — PRICE & RATE SETTINGS
    Edit the numbers here; the calculator page (/calculator/) updates by itself.
    All prices are in US dollars. BDT and JPY are converted with the rates below.
