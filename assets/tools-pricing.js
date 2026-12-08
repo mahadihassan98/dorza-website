@@ -42,6 +42,16 @@ window.DORZA_TOOL_PRICING = {
         { id: 'business',usd: 69,  en: ['Everything in Pro', 'Up to 3 shops', 'Unlimited users', 'Priority support'],
                                    bn: ['Pro-এর সবকিছু', 'সর্বোচ্চ ৩টি দোকান', 'আনলিমিটেড ব্যবহারকারী', 'অগ্রাধিকার সাপোর্ট'] }
       ]
+    },
+    shopin: {
+      name: 'Shopin',
+      plans: [
+        { id: 'starter', usd: 12,  en: ['1 shop', 'Products with photos', 'Phone-camera barcode scan', 'One-tap stock in / out', 'Expiry & low-stock alerts', '2 users'],
+                                   bn: ['১টি দোকান', 'ছবিসহ পণ্য', 'ফোনের ক্যামেরায় বারকোড স্ক্যান', 'এক চাপে স্টক যোগ / বিয়োগ', 'মেয়াদ ও কম স্টকের সতর্কতা', '২ জন ব্যবহারকারী'] },
+        { id: 'pro',     usd: 25,  popular: true,
+                                   en: ['Everything in Starter', 'Full history — who did what', 'CSV download', '5 users', 'Priority support'],
+                                   bn: ['Starter-এর সবকিছু', 'পুরো হিস্ট্রি — কে কী করেছে', 'CSV ডাউনলোড', '৫ জন ব্যবহারকারী', 'অগ্রাধিকার সাপোর্ট'] }
+      ]
     }
   }
 };
@@ -67,7 +77,8 @@ window.DORZA_TOOL_PRICING = {
   };
   var DESC = { cargo: { en: 'Cargo business system', bn: 'কার্গো ব্যবসার সিস্টেম' },
                cosin: { en: 'Inventory & sales tracker', bn: 'ইনভেন্টরি ও বিক্রির হিসাব' },
-               halal: { en: 'Grocery shop inventory', bn: 'মুদি দোকানের ইনভেন্টরি' } };
+               halal: { en: 'Grocery shop inventory', bn: 'মুদি দোকানের ইনভেন্টরি' },
+               shopin: { en: 'Simple stock app', bn: 'সহজ স্টক অ্যাপ' } };
   var yearly = false;
   function lang() { return window.DorzaI18n ? DorzaI18n.get() : 'en'; }
   function t(k) { return T[lang()][k]; }
@@ -93,9 +104,9 @@ window.DORZA_TOOL_PRICING = {
       '<div class="founding"><b>' + esc(t('fTitle')) + '</b><span>' + esc(fill(t('fText'))) + '</span></div>' +
       '<div class="bill-switch" role="group" aria-label="Billing"><button data-bill="m" aria-pressed="' + !yearly + '">' + esc(t('monthly')) + '</button>' +
       '<button data-bill="y" aria-pressed="' + yearly + '">' + esc(t('yearly')) + ' <small>' + esc(t('save')) + '</small></button></div>';
-    ['cargo', 'cosin', 'halal'].forEach(function (id) {
+    ['cargo', 'cosin', 'halal', 'shopin'].forEach(function (id) {
       var tool = P.tools[id];
-      html += '<div class="price-tool" id="price-' + id + '"><h3>' + esc(tool.name) + ' <span>' + esc(DESC[id][lang()]) + '</span></h3><div class="plans">';
+      html += '<div class="price-tool" id="price-' + id + '"><h3>' + esc(tool.name) + ' <span>' + esc(DESC[id][lang()]) + '</span></h3><div class="plans' + (tool.plans.length === 2 ? ' two' : '') + '">';
       tool.plans.forEach(function (pl) {
         var amount = yearly ? pl.usd * P.yearMonths : pl.usd;
         var msg = fill(t('wa')).replace('{tool}', tool.name).replace('{plan}', t(pl.id)).replace('{bill}', bill);

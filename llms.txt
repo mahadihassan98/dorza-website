@@ -18,6 +18,7 @@
 
 ## Tools
 - HalalStock (https://stock.dorzas.com): inventory app for halal grocery shops in Japan. ¥3,000/month or ¥30,000/year.
+- Shopin (https://shopin.dorzas.com): the simplest stock app for small shops and Facebook sellers (Bangladesh first) — phone-camera barcode scan, one-tap stock in/out, photos, expiry alerts, Bangla/English, any currency. From $12/month (Pro $25/month).
 - CargoFlow (https://cargo.dorzas.com): Japan–Bangladesh parcel/cargo tracking.
 - Cosin (https://cosin.dorzas.com): cosmetics inventory.
 

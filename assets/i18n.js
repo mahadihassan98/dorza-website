@@ -3,6 +3,9 @@
    To change a Bangla wording, edit it here. New English text needs a new line here too. */
 (function () {
   var BN = {
+ "Shopin — Simple Stock App": "Shopin — সহজ স্টক অ্যাপ",
+ "The simplest stock app for small shops and Facebook sellers: scan barcodes with the phone camera, add or remove stock in one tap, products with photos and expiry alerts — in Bangla or English, in any currency.": "ছোট দোকান আর Facebook বিক্রেতাদের জন্য সবচেয়ে সহজ স্টক হিসাব: ফোনের ক্যামেরায় বারকোড স্ক্যান, এক চাপে স্টক যোগ/বিয়োগ, ছবিসহ পণ্য আর মেয়াদের সতর্কতা — বাংলা বা English-এ, যেকোনো কারেন্সিতে।",
+ "Simple stock for small shops and Facebook sellers — camera barcode scan, one-tap stock in/out, photos and expiry alerts, right on your phone.": "ছোট দোকান আর Facebook বিক্রেতাদের সহজ স্টক হিসাব — ক্যামেরায় বারকোড স্ক্যান, এক চাপে স্টক যোগ/বিয়োগ, ছবি আর মেয়াদের সতর্কতা, ফোনেই।",
  "DORZA Digital Solutions — The digital door to your business": "DORZA Digital Solutions — আপনার ব্যবসার ডিজিটাল দরজা",
  "Home": "হোম",
  "Services": "সার্ভিস",
@@ -84,7 +87,7 @@
  "Need a tool like this for your business?": "আপনার ব্যবসার জন্যও এমন টুল লাগবে?",
  "Tell us which daily task you still do by hand — we may be able to build a simple solution for it too.": "প্রতিদিনের কোন কাজটা হাতে করে করতে হচ্ছে — বলুন, হয়তো সেটারও সহজ সমাধান বানিয়ে দেওয়া যাবে।",
  "Let's discuss": "আলোচনা করুন",
- "DORZA Tools — business software we built ourselves: JP-BD CargoFlow, Cosin, HalalStock, Website Cost Calculator.": "DORZA Tools — আমাদের নিজের হাতে বানানো ব্যবসায়িক সফটওয়্যার: JP-BD CargoFlow, Cosin, HalalStock, Website Cost Calculator।",
+ "DORZA Tools — business software we built ourselves: JP-BD CargoFlow, Cosin, HalalStock, Shopin, Website Cost Calculator.": "DORZA Tools — আমাদের নিজের হাতে বানানো ব্যবসায়িক সফটওয়্যার: JP-BD CargoFlow, Cosin, HalalStock, Shopin, Website Cost Calculator।",
  "Business tools we built ourselves — all in one place.": "আমাদের নিজের হাতে বানানো ব্যবসায়িক টুল — এক ঠিকানায়।",
  "About us — DORZA Digital Solutions": "আমাদের সম্পর্কে — DORZA Digital Solutions",
  "Every door is the start of a new opportunity": "দরজা মানেই নতুন সুযোগের শুরু",
