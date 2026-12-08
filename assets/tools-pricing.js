@@ -91,6 +91,7 @@ window.DORZA_TOOL_PRICING = {
   function renderFrom() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-from]'), function (el) {
       var id = el.getAttribute('data-from'), link = el.getAttribute('data-link');
+      if (id !== 'free' && !(P.tools[id] && P.tools[id].plans.length)) return;
       var price = id === 'free' ? '<b>' + esc(t('free')) + '</b>'
         : '<span>' + esc(t('from')) + '</span> <b>' + esc(usd(P.tools[id].plans[0].usd)) + '</b><span>' + esc(t('mo')) + '</span>';
       el.innerHTML = price + (link ? ' <a href="' + esc(link) + '">' + esc(t('seePlans')) + '</a>' : '');
